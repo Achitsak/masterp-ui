@@ -1,67 +1,67 @@
 # Masterp UI
 
-ไลบรารี GUI สำหรับสคริปต์ Roblox — แนวนอน รองรับไทย/อังกฤษ เซฟตั้งค่าได้ ซ่อนด้วย `gethui`
+A GUI library for Roblox scripts — landscape-first, Thai/English, saves settings, hidden with `gethui`.
 
 ![menu](images/menu.png)
 
-## โหลด
+## Load
 
 ```lua
 local UI = loadstring(game:HttpGet("https://cdn.masterpx.xyz/s/files/masterp-wl/lib/ui-masterp-wl.lua"))()
 ```
 
-## เริ่มต้น
+## Quick start
 
 ```lua
 local Win = UI:Window({
     Title = "My Script",
     Subtitle = "v1.0",
-    Game = "myscript",   -- โฟลเดอร์เซฟตั้งค่า
+    Game = "myscript",   -- folder where settings are saved
     Accent = "coral",    -- coral amber lime mint sky blue violet rose red black
     ToggleKey = "RightControl",
 })
 
-local Tab = Win:Tab({ Title = "หลัก", Icon = "home" })
-local Sec = Tab:Section("ฟาร์ม")
+local Tab = Win:Tab({ Title = "Main", Icon = "home" })
+local Sec = Tab:Section("Farming")
 
-Sec:Toggle({ Title = "ออโต้ฟาร์ม", Icon = "zap", Key = "Farm", Default = true,
+Sec:Toggle({ Title = "Auto farm", Icon = "zap", Key = "Farm", Default = true,
     Callback = function(on) print(on) end })
 ```
 
 ## Components
 
 ```lua
-Sec:Toggle({ Title = "เปิดใช้", Key = "On", Callback = function(v) end })
+Sec:Toggle({ Title = "Enabled", Key = "On", Callback = function(v) end })
 
-Sec:Button({ Title = "วาร์ป", Callback = function() end })
+Sec:Button({ Title = "Warp", Callback = function() end })
 
-Sec:Slider({ Title = "ความเร็ว", Min = 0, Max = 100, Default = 60, Unit = "%", Key = "Spd",
+Sec:Slider({ Title = "Speed", Min = 0, Max = 100, Default = 60, Unit = "%", Key = "Spd",
     Callback = function(v) end })
 
-Sec:Dropdown({ Title = "โซน", Values = { "A", "B", "C" }, Default = "A", Key = "Zone",
+Sec:Dropdown({ Title = "Zone", Values = { "A", "B", "C" }, Default = "A", Key = "Zone",
     Callback = function(v) end })
 
-Sec:Dropdown({ Title = "ของ", Multi = true, Values = { "Gem", "Coin" }, Default = { "Gem" },
-    Callback = function(t) end })   -- เลือกหลายอัน
+Sec:Dropdown({ Title = "Items", Multi = true, Values = { "Gem", "Coin" }, Default = { "Gem" },
+    Callback = function(t) end })   -- multi-select
 
-Sec:Input({ Title = "ชื่อ", Placeholder = "Player1", Key = "Name",
+Sec:Input({ Title = "Name", Placeholder = "Player1", Key = "Name",
     Callback = function(s) end })
 
-Sec:Keybind({ Title = "วาร์ป", Default = "H", Key = "Warp",
+Sec:Keybind({ Title = "Warp", Default = "H", Key = "Warp",
     Callback = function() end })
 
-Sec:Label({ Title = "สถานะ", Value = "กำลังทำงาน" })
-Sec:Paragraph({ Title = "หมายเหตุ", Content = "ข้อความยาวๆ ตัดบรรทัดเอง" })
+Sec:Label({ Title = "Status", Value = "Running" })
+Sec:Paragraph({ Title = "Note", Content = "Long text that wraps across lines." })
 ```
 
-## เปลี่ยนภาษา / สี (ใส่เอง)
+## Language / accent pickers (built in)
 
 ```lua
-Sec:Language({ Icon = "globe" })   -- dropdown ไทย/อังกฤษ
-Sec:Accent()                       -- dropdown เลือกสีหลัก
+Sec:Language({ Icon = "globe" })   -- Thai/English dropdown
+Sec:Accent()                       -- accent-colour dropdown
 ```
 
-ข้อความทุกตัวใส่ 2 ภาษาได้:
+Any text can be bilingual:
 
 ```lua
 Sec:Toggle({ Title = { th = "ออโต้ฟาร์ม", en = "Auto farm" } })
@@ -71,51 +71,51 @@ Win:SetAccent("sky")
 
 ![settings](images/settings.png)
 
-## เซฟตั้งค่า
+## Saving settings
 
-ใส่ `Key` ให้ element แล้วค่าจะถูกเซฟลง `workspace/masterp-wl/<Game>/<ชื่อผู้เล่น>/settings.json` อัตโนมัติ และโหลดกลับตอนรันครั้งหน้า
-
-```lua
-Win:Get("Farm")        -- อ่านค่า
-Win:Set("Farm", true)  -- ตั้งค่า
-Win.Flags.Farm         -- อ่านค่าแบบสั้น
-```
-
-## แจ้งเตือน
+Give an element a `Key` and its value is saved to `workspace/masterp-wl/<Game>/<player name>/settings.json` automatically, and loaded back on the next run.
 
 ```lua
-Win:Notify("เสร็จแล้ว", "ฟาร์ม", 3)
+Win:Get("Farm")        -- read a value
+Win:Set("Farm", true)  -- set a value
+Win.Flags.Farm         -- shorthand read
 ```
 
-## HUD (โหมดดูสถานะอย่างเดียว)
+## Notify
+
+```lua
+Win:Notify("Done", "Farm", 3)
+```
+
+## HUD (status-only mode)
 
 ![hud](images/hud.png)
 
 ```lua
 local Hud = UI:Hud({ Title = "My Script", Subtitle = "Chapel", Accent = "sky",
-    Status = "ทำงาน" })
+    Status = "Running" })
 
-local g = Hud:Group("กำลังทำ")
-local doing = g:Row("ตอนนี้", "ฟาร์มโซน 3")
-local hook = g:Row("ตะขอ", "ปกติ", "good")        -- good / warn / bad / สี
-Hud:Group("บัญชี"):Row("ทอง", UI.Short(512490000)) -- 512.49M
-local xp = Hud:Group("ความคืบหน้า"):Progress("จุติ", 0.2)
-Hud:Log("พร้อมที่ Chapel")
+local g = Hud:Group("Now")
+local doing = g:Row("Doing", "Farming zone 3")
+local hook = g:Row("Hooks", "OK", "good")          -- good / warn / bad / colour
+Hud:Group("Account"):Row("Gold", UI.Short(512490000)) -- 512.49M
+local xp = Hud:Group("Progress"):Progress("Prestige", 0.2)
+Hud:Log("Ready at Chapel")
 
-doing:Set("วาร์ปกลับบ้าน")
-hook:Set("หมด", "bad")
+doing:Set("Warping home")
+hook:Set("Empty", "bad")
 xp:Set(0.8)
-Hud:SetStatus("พัก", "warn")
+Hud:SetStatus("Idle", "warn")
 ```
 
-ใช้คู่เมนูหลักก็ได้ — `Win:Hud({ ... })` แล้วกดเปิด/ปิดด้วย `Hud:SetVisible(true)`
+Use it alongside the full menu — `Win:Hud({ ... })` — then show/hide with `Hud:SetVisible(true)`.
 
-## อื่นๆ
+## Misc
 
 ```lua
 UI.Short(1250000)   -- "1.25M"
-UI.Icons            -- ตารางชื่อไอคอน
+UI.Icons            -- table of icon names
 Win:Destroy()
 ```
 
-ไอคอนใส่ชื่อ Lucide (`"home"`, `"zap"`) หรือ rbxassetid (`"rbxassetid://123"`) ก็ได้
+Icons accept a Lucide name (`"home"`, `"zap"`) or an rbxassetid (`"rbxassetid://123"`).
