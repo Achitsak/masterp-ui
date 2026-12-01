@@ -30,6 +30,18 @@ Sec:Toggle({ Title = "Auto farm", Icon = "zap", Key = "Farm", Default = true,
 
 The window is **resizable** — drag the handle at the bottom-right corner. A tab with two or more sections lays out in two columns when wide enough, otherwise one full-width column.
 
+### Section placement
+
+Pin a section to a column, or make it full-width below the columns. Each keeps its own header. Collapses to a single column automatically when the window is narrow.
+
+```lua
+Tab:Section({ Title = "Left side",  Side = "left"  })
+Tab:Section({ Title = "Right side", Side = "right" })
+Tab:Section({ Title = "Full row",   Side = "full"  })  -- spans both columns, goes underneath
+Tab:Section("Auto")                                    -- no Side = auto-balanced
+sec:SetSide("left")                                    -- change at runtime
+```
+
 ### Window options
 
 | Key | Default | Notes |
