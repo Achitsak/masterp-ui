@@ -28,6 +28,21 @@ Sec:Toggle({ Title = "Auto farm", Icon = "zap", Key = "Farm", Default = true,
     Callback = function(on) print(on) end })
 ```
 
+The window is **resizable** — drag the handle at the bottom-right corner. A tab with two or more sections lays out in two columns when wide enough, otherwise one full-width column.
+
+### Window options
+
+| Key | Default | Notes |
+|-----|---------|-------|
+| `Title` / `Subtitle` / `Logo` | — | header text and logo letter |
+| `Game` | `"ui"` | folder for the settings file |
+| `Accent` | `"coral"` | `coral amber lime mint sky blue violet rose red black`, or a `Color3` |
+| `Language` | `"th"` | `"th"` or `"en"` |
+| `ToggleKey` | `RightControl` | key to show/hide the window |
+| `Save` | `true` | `false` disables the settings file |
+| `Resizable` | `true` | `false` removes the resize handle |
+| `OnClose` | — | if set, the close button shows a confirm dialog |
+
 ## Components
 
 ```lua
